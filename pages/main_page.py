@@ -1,7 +1,6 @@
 from .base_page import BasePage
 from .locators import MainPageLocators
 from selenium.webdriver.common.by import By
-import time
 
 
 class MainPage(BasePage): 
@@ -21,14 +20,14 @@ class MainPage(BasePage):
         
     def check_color(self):
         yellow_check = self.browser.find_element(*MainPageLocators.CHECK_YELLOW)
-        self.browser.execute_script("arguments[0].scrollIntoView(true);", yellow_check)
-        time.sleep(0.3)
-        yellow_check.click()
+        self.safe_click_element(yellow_check)
         
     def dropdown_yes(self):
         find_dropdown = self.browser.find_element(*MainPageLocators.DROPDOWN_LIST)
-        self.browser.execute_script("arguments[0].scrollIntoView(true);", find_dropdown)
-        time.sleep(0.3)
-        find_dropdown.click()
+        self.safe_click_element(find_dropdown)
         find_yes = self.browser.find_element(*MainPageLocators.DROPDOW_YES)
-        find_yes.click()
+        self.safe_click_element(find_yes)
+        
+    def fill_email(self, test_email):
+        input_email = self.browser.find_element(*MainPageLocators.EMAIL_FIELD)
+        input_email.send_keys(test_email)

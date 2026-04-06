@@ -8,3 +8,4 @@ class MainPageLocators():
     CHECK_YELLOW = (By.CSS_SELECTOR, "[value='Yellow']")
     DROPDOWN_LIST = (By.ID, "automation")
     DROPDOW_YES = (By.CSS_SELECTOR, "[value='yes']")
+    EMAIL_FIELD = (By.ID, "email")

@@ -8,3 +8,4 @@ def test_automation(browser):
     automation_page.check_drinks()
     automation_page.check_color()
     automation_page.dropdown_yes()
+    automation_page.fill_email("email@mail.com")
