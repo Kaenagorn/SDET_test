@@ -6,4 +6,5 @@ def test_automation(browser):
     automation_page.fill_name("Kirill")
     automation_page.fill_password("password")
     automation_page.check_drinks()
+    automation_page.check_color()
     

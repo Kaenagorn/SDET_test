@@ -1,6 +1,8 @@
 from .base_page import BasePage
 from .locators import MainPageLocators
 from selenium.webdriver.common.by import By
+import time
+
 
 class MainPage(BasePage): 
     def fill_name(self, test_name):
@@ -16,3 +18,9 @@ class MainPage(BasePage):
         milk_check.click()
         coffee_check = self.browser.find_element(*MainPageLocators.CHECK_COFFEE)
         coffee_check.click()
+        
+    def check_color(self):
+        yellow_check = self.browser.find_element(*MainPageLocators.CHECK_YELLOW)
+        self.browser.execute_script("arguments[0].scrollIntoView(true);", yellow_check)
+        time.sleep(0.3)
+        yellow_check.click()

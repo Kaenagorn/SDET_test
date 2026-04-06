@@ -5,3 +5,4 @@ class MainPageLocators():
     PASSWORD_FIELD = (By.XPATH, '//input[contains(@type, "password")]')
     CHECK_MILK = (By.CSS_SELECTOR, "[value='Milk']")
     CHECK_COFFEE = (By.CSS_SELECTOR, "[value='Coffee']")
+    CHECK_YELLOW = (By.CSS_SELECTOR, "[value='Yellow']")
