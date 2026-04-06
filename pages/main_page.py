@@ -1,0 +1,18 @@
+from .base_page import BasePage
+from .locators import MainPageLocators
+from selenium.webdriver.common.by import By
+
+class MainPage(BasePage): 
+    def fill_name(self, test_name):
+        input_name = self.browser.find_element(*MainPageLocators.NAME_FIELD)
+        input_name.send_keys(test_name)
+        
+    def fill_password(self, test_pass):
+        input_pass = self.browser.find_element(*MainPageLocators.PASSWORD_FIELD)
+        input_pass.send_keys(test_pass)
+        
+    def check_drinks(self):
+        milk_check = self.browser.find_element(*MainPageLocators.CHECK_MILK)
+        milk_check.click()
+        coffee_check = self.browser.find_element(*MainPageLocators.CHECK_COFFEE)
+        coffee_check.click()
