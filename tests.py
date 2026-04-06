@@ -7,4 +7,4 @@ def test_automation(browser):
     automation_page.fill_password("password")
     automation_page.check_drinks()
     automation_page.check_color()
-    
+    automation_page.dropdown_yes()

@@ -24,3 +24,11 @@ class MainPage(BasePage):
         self.browser.execute_script("arguments[0].scrollIntoView(true);", yellow_check)
         time.sleep(0.3)
         yellow_check.click()
+        
+    def dropdown_yes(self):
+        find_dropdown = self.browser.find_element(*MainPageLocators.DROPDOWN_LIST)
+        self.browser.execute_script("arguments[0].scrollIntoView(true);", find_dropdown)
+        time.sleep(0.3)
+        find_dropdown.click()
+        find_yes = self.browser.find_element(*MainPageLocators.DROPDOW_YES)
+        find_yes.click()

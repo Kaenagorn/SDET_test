@@ -6,3 +6,5 @@ class MainPageLocators():
     CHECK_MILK = (By.CSS_SELECTOR, "[value='Milk']")
     CHECK_COFFEE = (By.CSS_SELECTOR, "[value='Coffee']")
     CHECK_YELLOW = (By.CSS_SELECTOR, "[value='Yellow']")
+    DROPDOWN_LIST = (By.ID, "automation")
+    DROPDOW_YES = (By.CSS_SELECTOR, "[value='yes']")
