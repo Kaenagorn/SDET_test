@@ -9,3 +9,6 @@ class MainPageLocators():
     DROPDOWN_LIST = (By.ID, "automation")
     DROPDOW_YES = (By.CSS_SELECTOR, "[value='yes']")
     EMAIL_FIELD = (By.ID, "email")
+    AUTOMATION_TOOLS_LIST = (By.XPATH, '//*[@id="feedbackForm"]/ul')
+    MESSAGE_FIELD = (By.ID, "message")
+    SUBMIT_BUTTON = (By.ID, "submit-btn")

@@ -1,6 +1,8 @@
 from .base_page import BasePage
 from .locators import MainPageLocators
+from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class MainPage(BasePage): 
@@ -31,3 +33,24 @@ class MainPage(BasePage):
     def fill_email(self, test_email):
         input_email = self.browser.find_element(*MainPageLocators.EMAIL_FIELD)
         input_email.send_keys(test_email)
+        
+    def automation_tools(self):
+        tools_elements = self.browser.find_elements(*MainPageLocators.AUTOMATION_TOOLS_LIST)
+        tools = [element.text.strip() for element in tools_elements]
+        tools_count = len(tools)
+        
+        longest_tool = max(tools, key=len)
+        longest_tool_length = len(longest_tool)
+        
+        message = f"Количество инструментов: {tools_count}. Самый длинный: {longest_tool}" 
+        message_field = self.browser.find_element(*MainPageLocators.MESSAGE_FIELD)
+        message_field.send_keys(message)
+        
+    def push_submit(self):
+        submit_button = self.browser.find_element(*MainPageLocators.SUBMIT_BUTTON)
+        self.safe_click_element(submit_button)
+        
+    def check_alert(self):
+        alert = WebDriverWait(self.browser, 10).until(EC.alert_is_present())
+        assert alert.text == "Message received!", f"Ожидалось 'Message received!', получено '{alert_text}'"
+        alert.accept()

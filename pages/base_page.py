@@ -17,3 +17,17 @@ class BasePage():
         time.sleep(0.3)
         self.wait.until(EC.element_to_be_clickable(element))
         element.click()
+        
+    def get_alert_text(self, timeout=10):
+        alert = WebDriverWait(self.browser, timeout).until(EC.alert_is_present())
+        return alert.text
+    
+    def accept_alert(self, timeout=10):
+        alert = WebDriverWait(self.browser, timeout).until(EC.alert_is_present())
+        alert.accept()
+    
+    def get_and_accept_alert(self, timeout=10):
+        alert = WebDriverWait(self.browser, timeout).until(EC.alert_is_present())
+        text = alert.text
+        alert.accept()
+        return text
